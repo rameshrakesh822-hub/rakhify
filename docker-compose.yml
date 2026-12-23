@@ -1,0 +1,57 @@
+services:
+
+  database:
+    image: mysql:8.4
+    container_name: rakhify-database
+    restart: always
+
+    environment:
+      MYSQL_ROOT_PASSWORD: CHANGE_THIS_ROOT_PASSWORD
+      MYSQL_DATABASE: rakhify_db
+      MYSQL_USER: rakhify_user
+      MYSQL_PASSWORD: CHANGE_THIS_DB_PASSWORD
+
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./backend/config/schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro
+
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    container_name: rakhify-backend
+    restart: always
+
+    env_file:
+      - ./backend/.env
+
+    environment:
+      DB_HOST: database
+      DB_USER: rakhify_user
+      DB_NAME: rakhify_db
+
+    depends_on:
+      database:
+        condition: service_healthy
+
+    volumes:
+      - songs_data:/app/uploads/songs
+
+  frontend:
+    build: ./frontend
+    container_name: rakhify-frontend
+    restart: always
+
+    ports:
+      - "80:80"
+
+    depends_on:
+      - backend
+
+volumes:
+  mysql_data:
+  songs_data:

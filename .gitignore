@@ -1,0 +1,12 @@
+node_modules/
+.env
+*.log
+backend/uploads/songs/*
+!backend/uploads/songs/.gitkeep
+.DS_Store
+Thumbs.db
+# Terraform
+terraform/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars

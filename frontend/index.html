@@ -1,0 +1,509 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101014">
+
+    <title>RAKHIFY - Your Music, Your Vibe</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="js/data.js" defer></script>
+<script src="js/auth.js" defer></script>
+<script src="js/player.js" defer></script>
+<script src="js/search.js" defer></script>
+<script src="js/library.js" defer></script>
+<script src="js/playlist.js" defer></script>
+<script src="js/timecapsule.js" defer></script>
+<script src="js/friendsync.js" defer></script>
+<script src="js/app.js" defer></script>
+</head>
+
+<body>
+
+    <div class="app-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+
+            <a href="#" class="brand">
+                <span class="brand-icon">R</span>
+                <span>RAKHI<span class="brand-highlight">FY</span></span>
+            </a>
+
+            <div class="sidebar-section">
+                <p class="sidebar-heading">MENU</p>
+
+                <nav class="side-nav">
+                    <button class="nav-link active" data-view="home">
+                        <span class="nav-icon">⌂</span>
+                        <span>Home</span>
+                    </button>
+
+                    <button class="nav-link" data-view="search">
+                        <span class="nav-icon">⌕</span>
+                        <span>Search</span>
+                    </button>
+
+                    <button class="nav-link" data-view="library">
+                        <span class="nav-icon">▤</span>
+                        <span>Your Library</span>
+                    </button>
+                </nav>
+            </div>
+
+            <div class="sidebar-section">
+                <p class="sidebar-heading">YOUR MUSIC</p>
+
+                <nav class="side-nav">
+                    <button class="nav-link" data-view="favorites">
+                        <span class="nav-icon">♡</span>
+                        <span>Liked Songs</span>
+                    </button>
+
+                    <button class="nav-link" data-view="history">
+                        <span class="nav-icon">◷</span>
+                        <span>Recently Played</span>
+                    </button>
+
+                    <button class="nav-link" data-view="playlists">
+                        <span class="nav-icon">▦</span>
+                        <span>Playlists</span>
+                    </button>
+                </nav>
+            </div>
+
+            <div class="sidebar-section special-section">
+                <p class="sidebar-heading">SPECIAL FEATURES</p>
+
+                <button class="nav-link special-link" data-view="timecapsule">
+                    <span class="nav-icon">⌛</span>
+                    <span>TimeCapsule</span>
+                    <span class="new-label">NEW</span>
+                </button>
+
+                <button class="nav-link special-link" data-view="friendsync">
+                    <span class="nav-icon">♬</span>
+                    <span>FriendSync</span>
+                    <span class="new-label">NEW</span>
+                </button>
+            </div>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-user">
+                    <div class="avatar">G</div>
+                    <div>
+                        <strong>Guest User</strong>
+                        <small>Welcome to Rakhify</small>
+                    </div>
+                </div>
+            </div>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <button class="mobile-menu" id="menuToggle" aria-label="Open menu">
+                    ☰
+                </button>
+
+                <div class="navigation-arrows">
+                    <button aria-label="Go back">‹</button>
+                    <button aria-label="Go forward">›</button>
+                </div>
+
+                <div class="topbar-search">
+                    <span>⌕</span>
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="What do you want to listen to?"
+                        aria-label="Search music"
+                    >
+                </div>
+
+                <div class="topbar-actions">
+                    <button class="theme-button" id="themeToggle" aria-label="Change theme">
+                        ☼
+                    </button>
+
+                    <button class="login-button" id="loginButton">
+                        Log in
+                    </button>
+
+                    <button class="signup-button" id="signupButton">
+                        Sign up
+                    </button>
+                </div>
+
+            </header>
+
+            <div class="content-wrapper">
+
+                <!-- HOME VIEW -->
+                <section class="view-section" id="homeView">
+
+                    <div class="greeting">
+                        <div>
+                            <p class="eyebrow">YOUR PERSONAL MUSIC SPACE</p>
+                            <h1>Good music, <span>good vibes.</span></h1>
+                            <p class="sub-heading">
+                                Discover music that moves you.
+                            </p>
+                        </div>
+
+                        <div class="greeting-decoration">♫</div>
+                    </div>
+
+                    <!-- HERO -->
+                    <section class="hero-card">
+
+                        <div class="hero-content">
+                            <span class="hero-tag">WELCOME TO RAKHIFY</span>
+
+                            <h2>Your Music.<br>
+                                Your <span>Vibe.</span>
+                            </h2>
+
+                            <p>
+                                Every moment deserves its own soundtrack.
+                                Find your rhythm and make every moment count.
+                            </p>
+
+                            <button class="hero-button" id="exploreButton">
+                                Explore Music <span>→</span>
+                            </button>
+                        </div>
+
+                        <div class="hero-visual">
+                            <div class="vinyl">
+                                <div class="vinyl-center">R</div>
+                            </div>
+                            <div class="music-note note-one">♪</div>
+                            <div class="music-note note-two">♫</div>
+                        </div>
+
+                    </section>
+
+                    <!-- QUICK ACCESS -->
+                    <section class="section-block">
+
+                        <div class="section-header">
+                            <h2>Made for your mood</h2>
+                            <span class="section-subtitle">Find your vibe</span>
+                        </div>
+
+                        <div class="mood-grid">
+
+                            <button class="mood-card mood-happy" data-mood="Happy">
+                                <span>☀</span>
+                                <strong>Happy</strong>
+                            </button>
+
+                            <button class="mood-card mood-focus" data-mood="Focus">
+                                <span>◉</span>
+                                <strong>Focus</strong>
+                            </button>
+
+                            <button class="mood-card mood-love" data-mood="Love">
+                                <span>♡</span>
+                                <strong>Love</strong>
+                            </button>
+
+                            <button class="mood-card mood-chill" data-mood="Chill">
+                                <span>☾</span>
+                                <strong>Chill</strong>
+                            </button>
+
+                        </div>
+
+                    </section>
+
+                    <!-- TRENDING -->
+                    <section class="section-block">
+
+                        <div class="section-header">
+                            <div>
+                                <p class="eyebrow">WHAT'S HOT</p>
+                                <h2>Trending now</h2>
+                            </div>
+
+                            <button class="text-button" data-view="search">
+                                See all →
+                            </button>
+                        </div>
+
+                        <div class="music-grid" id="trendingGrid"></div>
+
+                    </section>
+
+                    <!-- RECENTLY PLAYED -->
+                    <section class="section-block">
+
+                        <div class="section-header">
+                            <div>
+                                <p class="eyebrow">YOUR LISTENING</p>
+                                <h2>Recently played</h2>
+                            </div>
+                        </div>
+
+                        <div class="music-grid" id="recentGrid"></div>
+
+                    </section>
+
+                    <!-- TIMECAPSULE -->
+                    <section class="section-block feature-section">
+
+                        <div class="feature-card timecapsule-card">
+                            <div class="feature-symbol">⌛</div>
+
+                            <div>
+                                <span class="hero-tag">SPECIAL FEATURE</span>
+                                <h2>TimeCapsule</h2>
+                                <p>
+                                    Travel back through your music memories.
+                                    Rediscover the songs from your past.
+                                </p>
+                            </div>
+
+                            <button class="feature-button" data-view="timecapsule">
+                                Explore memories →
+                            </button>
+                        </div>
+
+                    </section>
+
+                    <!-- FRIENDSYNC -->
+                    <section class="section-block feature-section">
+
+                        <div class="feature-card friendsync-card">
+                            <div class="feature-symbol">♫</div>
+
+                            <div>
+                                <span class="hero-tag">LISTEN TOGETHER</span>
+                                <h2>FriendSync</h2>
+                                <p>
+                                    Share your favourite music and enjoy
+                                    listening together with your friends.
+                                </p>
+                            </div>
+
+                            <button class="feature-button" data-view="friendsync">
+                                Explore FriendSync →
+                            </button>
+                        </div>
+
+                    </section>
+
+                </section>
+
+                <!-- SEARCH VIEW -->
+                <section class="view-section hidden" id="searchView">
+
+                    <div class="page-heading">
+                        <p class="eyebrow">DISCOVER SOMETHING NEW</p>
+                        <h1>Search music</h1>
+                    </div>
+
+                    <div class="search-large">
+                        <span>⌕</span>
+                        <input
+                            type="search"
+                            id="largeSearchInput"
+                            placeholder="Search songs, artists..."
+                        >
+                    </div>
+
+                    <div class="section-header">
+                        <h2>Explore songs</h2>
+                    </div>
+
+                    <div class="music-grid" id="searchGrid"></div>
+
+                    <p class="empty-message hidden" id="noResults">
+                        No songs found. Try another search.
+                    </p>
+
+                </section>
+
+                <!-- LIBRARY VIEW -->
+                <section class="view-section hidden" id="libraryView">
+                    <div class="page-heading">
+                        <p class="eyebrow">YOUR COLLECTION</p>
+                        <h1>Your Library</h1>
+                    </div>
+                    <p class="empty-message">
+                        Your music collection will appear here.
+                    </p>
+                </section>
+
+                <!-- FAVORITES VIEW -->
+                <section class="view-section hidden" id="favoritesView">
+                    <div class="page-heading">
+                        <p class="eyebrow">YOUR COLLECTION</p>
+                        <h1>Liked Songs ♡</h1>
+                    </div>
+                    <div class="music-grid" id="favoritesGrid"></div>
+                </section>
+
+                <!-- HISTORY VIEW -->
+                <section class="view-section hidden" id="historyView">
+                    <div class="page-heading">
+                        <p class="eyebrow">YOUR LISTENING HISTORY</p>
+                        <h1>Recently Played</h1>
+                    </div>
+                    <div class="music-grid" id="historyGrid"></div>
+                </section>
+
+                <!-- PLAYLIST VIEW -->
+                <section class="view-section hidden" id="playlistsView">
+                    <div class="page-heading">
+                        <p class="eyebrow">YOUR COLLECTION</p>
+                        <h1>Playlists</h1>
+                    </div>
+                    <p class="empty-message">
+                        Your playlists will appear here.
+                    </p>
+                </section>
+
+                <!-- TIMECAPSULE VIEW -->
+                <section class="view-section hidden" id="timecapsuleView">
+
+                    <div class="page-heading">
+                        <p class="eyebrow">YOUR MUSICAL MEMORIES</p>
+                        <h1>TimeCapsule ⌛</h1>
+                        <p class="sub-heading">
+                            Your past, told through music.
+                        </p>
+                    </div>
+
+                    <div class="coming-feature">
+                        <div class="coming-icon">⌛</div>
+                        <h2>Your memories are waiting.</h2>
+                        <p>
+                            Your listening history will power this experience.
+                            Revisit old favourites and create memory playlists.
+                        </p>
+                        <span class="coming-label">COMING SOON</span>
+                    </div>
+
+                </section>
+
+                <!-- FRIENDSYNC VIEW -->
+                <section class="view-section hidden" id="friendsyncView">
+
+                    <div class="page-heading">
+                        <p class="eyebrow">MUSIC IS BETTER TOGETHER</p>
+                        <h1>FriendSync ♫</h1>
+                        <p class="sub-heading">
+                            Listen together, wherever you are.
+                        </p>
+                    </div>
+
+                    <div class="coming-feature">
+                        <div class="coming-icon">♫</div>
+                        <h2>Music connects us.</h2>
+                        <p>
+                            Create listening rooms, invite friends
+                            and enjoy synchronized music sessions.
+                        </p>
+                        <span class="coming-label">COMING SOON</span>
+                    </div>
+
+                </section>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <!-- MUSIC PLAYER -->
+    <footer class="music-player">
+
+        <div class="player-song">
+
+            <div class="player-cover" id="playerCover">R</div>
+
+            <div class="player-song-details">
+                <strong id="playerSongName">Select a song</strong>
+                <small id="playerArtistName">RAKHIFY Music</small>
+            </div>
+
+            <button class="like-button" id="playerLike" aria-label="Like song">
+                ♡
+            </button>
+
+        </div>
+
+        <div class="player-center">
+
+            <div class="player-controls">
+                <button id="shuffleButton" aria-label="Shuffle">⤨</button>
+                <button id="previousButton" aria-label="Previous song">|◀</button>
+                <button class="main-play-button" id="playButton" aria-label="Play">▶</button>
+                <button id="nextButton" aria-label="Next song">▶|</button>
+                <button id="repeatButton" aria-label="Repeat">↻</button>
+            </div>
+
+            <div class="progress-container">
+                <span id="currentTime">0:00</span>
+                <div class="progress-track">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <span id="totalTime">0:00</span>
+            </div>
+
+        </div>
+
+        <div class="player-volume">
+            <span>♫</span>
+            <input
+                type="range"
+                min="0"
+                max="100"
+                value="70"
+                id="volumeControl"
+                aria-label="Volume"
+            >
+        </div>
+
+    </footer>
+
+    <!-- MOBILE NAVIGATION -->
+    <nav class="mobile-bottom-nav">
+
+        <button class="mobile-nav-link active" data-view="home">
+            <span>⌂</span>
+            <small>Home</small>
+        </button>
+
+        <button class="mobile-nav-link" data-view="search">
+            <span>⌕</span>
+            <small>Search</small>
+        </button>
+
+        <button class="mobile-nav-link" data-view="library">
+            <span>▤</span>
+            <small>Library</small>
+        </button>
+
+        <button class="mobile-nav-link" data-view="timecapsule">
+            <span>⌛</span>
+            <small>Memories</small>
+        </button>
+
+    </nav>
+
+    <div class="toast" id="toast" role="status"></div>
+
+</body>
+</html>
